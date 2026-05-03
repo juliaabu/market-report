@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Newsletter — Product Requirements Document</title>
+
+<style>
+  :root {
+    --bg: #F5F3EE;
+    --surface: #FDFCFA;
+    --ink: #1A1916;
+    --ink-2: #4A4740;
+    --ink-3: #9A978F;
+    --rule: #D8D4CC;
+    --accent: #B8922A;
+    --accent-bg: #F9F3E3;
+    --green: #2A6B3C;
+    --green-bg: #E8F4ED;
+    --blue: #1A4A7A;
+    --blue-bg: #E3ECF6;
+    --amber: #7A4A0A;
+    --amber-bg: #F6EDD8;
+    --red: #7A1A1A;
+    --red-bg: #F6E3E3;
+    --purple: #4A2A7A;
+    --purple-bg: #EDE8F6;
+    --teal: #0F5E56;
+    --teal-bg: #E3F3F1;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .main {
+    padding: 0 80px 100px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    border-bottom: 1.5px solid var(--ink);
+    padding: 56px 0 36px;
+    margin-bottom: 60px;
+  }
+
+  .page-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 0;
+  }
+
+  .logo-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 38px;
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .page-eyebrow {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .page-title {
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .page-meta {
+    text-align: right;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  .meta-chip {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .meta-date {
+    display: block;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 6px;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 64px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .section-num {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: var(--ink-3);
+    min-width: 24px;
+  }
+
+  .section-title {
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .section-title-rule {
+    flex: 1;
+    height: 0.5px;
+    background: var(--rule);
+  }
+
+  /* ── PROSE ── */
+  p {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.72;
+    margin-bottom: 12px;
+  }
+  p:last-child { margin-bottom: 0; }
+  p strong { color: var(--ink); font-weight: 600; }
+
+  /* ── FLOW STEPS ── */
+  .flow-list { display: flex; flex-direction: column; }
+
+  .flow-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .flow-step:first-child { border-top: 0.5px solid var(--rule); }
+
+  .flow-step-num {
+    width: 36px;
+    height: 36px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .flow-step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .flow-step-body {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.68;
+  }
+
+  .flow-step-body p { font-size: 14px; margin-bottom: 10px; }
+
+  .flow-step-body ul {
+    margin-top: 8px;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .flow-step-body li {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .flow-step-body li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--ink-3);
+  }
+
+  /* ── REPORT AREA ROWS ── */
+  .report-area {
+    border-top: 0.5px solid var(--rule);
+    padding: 28px 0;
+  }
+  .report-area:last-child { border-bottom: 0.5px solid var(--rule); }
+
+  .report-area-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .report-area-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .report-area-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .report-area-num {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-left: auto;
+  }
+
+  .report-area-body { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+  .report-area-body p { font-size: 14px; margin-bottom: 10px; }
+  .report-area-body p:last-child { margin-bottom: 0; }
+
+  .report-area-body ul {
+    margin-top: 6px;
+    margin-bottom: 10px;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .report-area-body li {
+    padding-left: 18px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .report-area-body li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--ink-3);
+  }
+
+  .report-area-source {
+    margin-top: 12px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    color: var(--ink-3);
+  }
+
+  .dot-blue { background: var(--blue); }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: var(--amber); }
+  .dot-red { background: var(--red); }
+  .dot-purple { background: var(--purple); }
+  .dot-teal { background: var(--teal); }
+  .dot-ink { background: var(--ink); }
+  .dot-accent { background: var(--accent); }
+  .dot-pink { background: #7A1A5A; }
+  .dot-gray { background: var(--ink-3); }
+
+  /* ── VERSION CARDS ── */
+  .version-stack { display: flex; flex-direction: column; gap: 16px; }
+
+  .version-card {
+    background: var(--surface);
+    border: 0.5px solid var(--rule);
+    border-top: 3px solid var(--rule);
+    padding: 24px 28px;
+  }
+
+  .version-card-v1 { border-top-color: var(--green); }
+  .version-card-v2 { border-top-color: var(--blue); }
+  .version-card-v3 { border-top-color: var(--purple); }
+
+  .version-card-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .version-tag {
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .version-status {
+    display: inline-block;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    width: fit-content;
+  }
+
+  .status-mvp { background: var(--green-bg); color: var(--green); }
+  .status-v2 { background: var(--blue-bg); color: var(--blue); }
+  .status-v3 { background: var(--purple-bg); color: var(--purple); }
+
+  .version-body { margin-top: 12px; }
+
+  .version-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+
+  .version-desc {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .version-desc ul {
+    margin-top: 8px;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .version-desc li {
+    padding-left: 18px;
+    position: relative;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .version-desc li::before { content: '–'; position: absolute; left: 0; color: var(--ink-3); }
+
+  .version-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+  .chip { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 2px; border: 0.5px solid; }
+  .chip-green { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+  .chip-blue { border-color: var(--blue); color: var(--blue); background: var(--blue-bg); }
+  .chip-purple { border-color: var(--purple); color: var(--purple); background: var(--purple-bg); }
+  .chip-outline { border-color: var(--rule); color: var(--ink-2); background: transparent; }
+
+  .exit-gate {
+    background: var(--bg);
+    border: 0.5px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .exit-gate strong { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 0.5px solid var(--rule);
+    padding-top: 28px;
+    margin-top: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note { font-family: Helvetica, Arial, sans-serif; font-size: 11px; color: var(--ink-3); }
+
+  .print-btn {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+    border: 0.5px solid var(--ink);
+    padding: 8px 18px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .print-btn:hover { background: var(--ink); color: var(--bg); }
+
+  @media print {
+    body { background: white; }
+    .print-btn { display: none; }
+    .main { padding: 40px; }
+  }
+
+  @media (max-width: 700px) {
+    .main { padding: 0 20px 60px; }
+    .page-header-top { flex-direction: column; }
+    .page-meta { text-align: left; }
+    .flow-step { grid-template-columns: 1fr; }
+    .version-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="main">
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <div class="page-header-top">
+      <div>
+        <div class="logo-lockup">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="2" width="8" height="8" rx="1.5" fill="#F5F3EE" opacity="0.95"/>
+              <rect x="12" y="2" width="8" height="8" rx="1.5" fill="#F5F3EE" opacity="0.6"/>
+              <rect x="2" y="12" width="8" height="8" rx="1.5" fill="#F5F3EE" opacity="0.6"/>
+              <rect x="12" y="12" width="8" height="8" rx="1.5" fill="#F5F3EE" opacity="0.3"/>
+            </svg>
+          </div>
+          <span class="logo-name">Market<br>Newsletter</span>
+        </div>
+      </div>
+      <div class="page-meta">
+        <span class="meta-chip">v1.0</span>
+        <span class="meta-date">May 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 01. PRODUCT CONTEXT -->
+  <section class="section" id="product">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Product Context</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <p>Market Newsletter is an AI-powered competitor research tool that collects, synthesises, and generates structured reports about your competitors. It analyses companies from different angles like product updates, customer reviews, changes in org structure, recent funding and mergers, etc. You can configure what you want to track and prepare a one-time report or schedule report delivery on a regular basis.</p>
+    <p>Core value is to replace hours of manual research with a scheduled, structured digest covering a lot of aspects that are hard to analyse manually. Besides that, it provides a summarisation of your competitors overall direction, changes in their strategy, and their possible next moves.</p>
+  </section>
+
+  <!-- 02. PROBLEM STATEMENT -->
+  <section class="section" id="problem">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Problem Statement</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <p>Competitor research is a recurring, time-consuming task across multiple business roles. Market Newsletter targets several personas who regularly conduct research as part of their daily work:</p>
+    <p><strong>Product managers</strong> spend 2–4 hours per week checking product updates, reviews etc.</p>
+    <p><strong>Sales enablement</strong> prepares research for sales teams, updates them about any changes, defines competitors strengths and weaknesses, identifies winning sales pitches etc.</p>
+    <p><strong>Investors</strong> monitor target companies to understand company direction, strategy, and risks.</p>
+    <p>More detailed information about personas and their pain points is provided in the previous homework.</p>
+  </section>
+
+  <!-- 03. TARGET AUDIENCE -->
+  <section class="section" id="target">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Target Audience</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <p>What type of companies is this product for? Only B2B SaaS companies, both SMB and Enterprises.</p>
+    <p>There is also potential to expand into: Service companies, Multi-brand consumer companies (e.g., fmcg that require separate analysis for each brand).</p>
+  </section>
+
+  <!-- 04. COMPETITOR OVERVIEW -->
+  <section class="section" id="competitors">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Competitor Overview</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <p>Competitor research (conducted in the previous homework) showed that the biggest competition comes from tools like ChatGPT, Perplexity, CLaude that can provide any type of research for the user.</p>
+    <p>Market Newsletter needs to offer value that cannot be easily achieved with general AI tools. This can persona-based reports, structured insights, scheduling and history tracking, configurable data sources or research focus.</p>
+  </section>
+
+  <!-- 05. USER FLOWS -->
+  <section class="section" id="flows">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Solution / Key User Flows</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <p style="margin-bottom: 16px;">This section describes the steps required to generate a report. More detailed information about the report itself and data sources will be described later in the document.</p>
+    <p style="margin-bottom: 24px;">Once the user creates a profile, they need to go through a few simple steps to generate their first report.</p>
+    <div class="flow-list">
+
+      <div class="flow-step">
+        <div class="flow-step-num">1</div>
+        <div>
+          <div class="flow-step-title">Flow 1 — Build the Competitor Watchlist</div>
+          <div class="flow-step-body">
+            <p>In the first step, the user builds a competitor watchlist. They enter company names or website URLs, and the system finds matching companies. Each result shows a preview with the company logo and a short description so the user can confirm it is correct.</p>
+            <ul>
+              <li>Up to 5 companies can be added in the MVP (expandable to X later).</li>
+              <li>If a company can't be found, show a message "Company X cannot be found".</li>
+              <li>The watchlist can be edited anytime. Once the list is ready, users move to the next step.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step-num">2</div>
+        <div>
+          <div class="flow-step-title">Flow 2 — What Do You Want to Track?</div>
+          <div class="flow-step-body">
+            <p>Once competitors are selected, the user defines what they want to track about their competitors.</p>
+            <ul>
+              <li>First, the user chooses their role (select among "product", "sales" and "investor"), which tailors the research areas and summary. For example, selecting the "product" role will preconfigure research areas to "product reviews", "releases" and "hiring trends". The AI summarisation will also be adapted to the "product" role and describe insights from the perspective of product strategy and roadmap impact.</li>
+              <li>Second, the user needs to review the research areas and include additional ones if needed. For example, for the "product" role, areas like "debt" and "revenue" are not included by default but can be added manually.</li>
+              <li>The full list includes 10 research areas: (1) product updates; (2) user reviews; (3) organisational changes &amp; hiring; (4) pricing; (5) mergers and acquisitions; (6) funding rounds; (7) revenue; (8) debt; (9) litigation cases; (10) partnerships.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step-num">3</div>
+        <div>
+          <div class="flow-step-title">Flow 3 — Report Settings</div>
+          <div class="flow-step-body">
+            <p>Then, the user needs to configure the report settings.</p>
+            <ul>
+              <li>Select the time range for the report (default is last month). The system will only collect competitor data from that chosen period.</li>
+              <li>Then, choose if the report is one-time or recurring.</li>
+              <li>If it's recurring, they decide how often they want it (weekly, bi-weekly, or monthly) and how to receive it (email or Slack).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-step-num">4</div>
+        <div>
+          <div class="flow-step-title">Flow 4 — Generate Report</div>
+          <div class="flow-step-body">
+            <p>In the final step, the user generates the report. When a report is generated, the user can either save the report or schedule it for automatic delivery in the future or share with the team (report will be generated in html / pdf).</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 06. REPORT STRUCTURE & DATA SOURCES -->
+  <section class="section" id="report">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Report Structure &amp; Data Sources</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <p style="margin-bottom: 28px;">This section describes the structure of the report and what is included in each block. It covers the 10 research areas mentioned above + <strong>rules of what should and should not be displayed.</strong></p>
+
+    <!-- 01 Product Releases -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-blue"></div>
+        <div class="report-area-title">Product Releases</div>
+        <div class="report-area-num">01</div>
+      </div>
+      <div class="report-area-body">
+        <p>Data source: information is collected from official company sources: company website, blog, product changelog, release notes pages, and official social media (LinkedIn, X).</p>
+        <ul>
+          <li>Each release is summarised in 2–4 sentences covering what was released and what problem it solves.</li>
+          <li>Each release is classified / tagged with one or more categories, for example "AI", "Integration", "Mobile", "Security", "Documents", "Dashboard" etc.</li>
+          <li>Assesses release significance and marks it as Major Release when there is strong signal – for example, a dedicated blog post, press release, or multiple channel mentions simultaneously. Minor updates (changelog entries, small fixes) are shown without the badge.</li>
+          <li>Every release entry includes a publication date, the source name, and a direct clickable link to the original announcement.</li>
+          <li>If no releases are found for the selected time period, show "No product updates detected in the past X days".</li>
+        </ul>
+      </div>
+      <div class="report-area-source">Sources: company website · blog · product changelog · release notes · LinkedIn · X</div>
+    </div>
+
+    <!-- 02 Org & Hiring -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-green"></div>
+        <div class="report-area-title">Org &amp; Hiring</div>
+        <div class="report-area-num">02</div>
+      </div>
+      <div class="report-area-body">
+        <p>Data sources: company careers pages, LinkedIn Jobs, Glassdoor, and other job boards.</p>
+        <p>The Org &amp; Hiring section consists of several blocks:</p>
+        <p>The headline section includes:</p>
+        <ul>
+          <li>Total employee count with locations (e.g., X employees across N countries).</li>
+          <li>Total number of open roles.</li>
+          <li>Primary hiring focus area (e.g., Sales, Engineering etc).</li>
+        </ul>
+        <p>The "Employees by location" table shows the number of employees by location. If no headcount is available, a qualitative indicator is shown instead (e.g., United States: Core, Established, Growing, or New Market etc).</p>
+        <p>The "Open roles by function" table displays all open roles grouped by function (for example, Engineering: 10 roles, Sales: 20 roles, Marketing: 2 roles).</p>
+        <p>The "Open roles" list includes up to 15 open positions. If there are more than 15 roles available, only the first 15 are shown, along with a link to view the full list on the company's official careers page. Each role includes the job title, location, and a one-line description explaining which part of the product or business it supports.</p>
+        <p>A hiring trend summary, generated by the AI, interprets patterns across open roles and generates insights about company strategy, such as which areas are being prioritised, potential new directions etc.</p>
+        <p>All data includes a date, the source name, and direct clickable link to the source.</p>
+        <p>If no information is found about company headcount or open roles, the system clearly states that no information is available.</p>
+      </div>
+      <div class="report-area-source">Sources: company careers pages · LinkedIn Jobs · Glassdoor · job boards</div>
+    </div>
+
+    <!-- 03 Reviews -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-amber"></div>
+        <div class="report-area-title">Reviews</div>
+        <div class="report-area-num">03</div>
+      </div>
+      <div class="report-area-body">
+        <p>This section includes reviews from G2, Capterra, Reddit and users can switch between sources using top filters.</p>
+        <p><strong>Reviews from G2 and Capterra:</strong></p>
+        <ul>
+          <li>Collected from official G2/Capterra sources.</li>
+          <li>Each platform displays its own overall rating score, along with a breakdown by category (such as Ease of Use, Support, Value, and Features), where available.</li>
+          <li>Each review quote includes the reviewer's role or industry (if available), the star rating, and the date of the review.</li>
+          <li>Only 10 reviews are shown. If more reviews exist within the selected timeframe, links to the official sources are provided where the full set of reviews can be accessed.</li>
+          <li>The system also shows the overall rating and breakdown by category based on {today} date {date report is generated}.</li>
+          <li>Reviews are shown only for the selected timeframe.</li>
+          <li>If no reviews are available, the system states: "No reviews available for the selected timeframe".</li>
+        </ul>
+        <p>For Reddit, there are no scores. Instead, show the number of mentions and conversations where the product is discussed. Show up to 10 conversations (summarise each conversation, provide the main context, include user quotes, and assign a sentiment label—positive, negative, or neutral). If the product is mentioned in more than 10 conversations within the selected timeframe, provide a summary of the remaining comments.</p>
+      </div>
+      <div class="report-area-source">Sources: G2 · Capterra · Reddit</div>
+    </div>
+
+    <!-- 04 Pricing -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-purple"></div>
+        <div class="report-area-title">Pricing</div>
+        <div class="report-area-num">04</div>
+      </div>
+      <div class="report-area-body">
+        <p>Pricing information is collected from the company's official pricing page.</p>
+        <ul>
+          <li>If pricing is publicly listed, the system displays available plans with plan name, price per seat or per month, billing cadence (monthly / annual), and up to 5 key features per tier.</li>
+          <li>If pricing is not publicly listed but can be taken from user reviews or third-party sources, it is displayed with a clear label: "User-reported — not officially confirmed." + add the date when the user reported this pricing.</li>
+          <li>If pricing information cannot be found from any source, state that this information is not publicly available.</li>
+        </ul>
+      </div>
+      <div class="report-area-source">Source: official pricing page · user reviews · third-party sources</div>
+    </div>
+
+    <!-- 05 M&A -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-teal"></div>
+        <div class="report-area-title">Mergers &amp; Acquisitions</div>
+        <div class="report-area-num">05</div>
+      </div>
+      <div class="report-area-body">
+        <p>M&amp;A activity is collected from Crunchbase, SEC filings (public companies only), press releases, company website, LinkedIn.</p>
+        <p>Each deal is shown as a card with: deal type, announcement date, and a 1–2 sentence summary of the deal and deal value (if available).</p>
+        <p>If no new M&amp;A activity is found in the selected period, the system says No new M&amp;A activity in the past X days.</p>
+        <p>The section includes AI summary written from "persona" perspective, for example:</p>
+        <ul>
+          <li>For a product person: what new capabilities the deal brings and how it might change the competitor's roadmap.</li>
+          <li>For an investor: what the deal signals about company strategy and valuation trajectory.</li>
+          <li>For sales: whether the deal changes the competitive landscape, pricing, or which accounts may now be at risk.</li>
+        </ul>
+      </div>
+      <div class="report-area-source">Sources: Crunchbase · SEC filings · press releases · company website · LinkedIn</div>
+    </div>
+
+    <!-- 06 Funding Rounds -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-accent"></div>
+        <div class="report-area-title">Funding Rounds</div>
+        <div class="report-area-num">06</div>
+      </div>
+      <div class="report-area-body">
+        <p>Funding data is collected from Crunchbase, mentions in press, official company announcements, LinkedIn posts.</p>
+        <p>Each funding event displays: round type (Pre-Seed, Seed, Series A/B/C, Growth, Debt, IPO), amount raised, lead investor(s), announcement date, total funding (if publicly disclosed).</p>
+        <p>If no new funding is detected in the selected period: No information available.</p>
+        <p>A funding trajectory summary, written from a role-based perspective and should be relevant to each selected role, whether investor, product, or sales. Includes information about what the new funding is likely to enable – headcount growth, geographic expansion, new product direction etc, and how this may change the roadmap, strategy, and valuation.</p>
+      </div>
+      <div class="report-area-source">Sources: Crunchbase · press mentions · official company announcements · LinkedIn</div>
+    </div>
+
+    <!-- 07 Debt -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-gray"></div>
+        <div class="report-area-title">Debt</div>
+        <div class="report-area-num">07</div>
+      </div>
+      <div class="report-area-body">
+        <p>Debt information is collected from SEC filings, financial press. It includes details such as type of debt, total amount (if disclosed), lenders, key terms, and maturity dates etc.</p>
+        <p>For private companies where financial data is limited, the system explicitly states: "Debt structure not publicly available".</p>
+      </div>
+      <div class="report-area-source">Sources: SEC filings · financial press</div>
+    </div>
+
+    <!-- 08 Litigation -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-red"></div>
+        <div class="report-area-title">Litigation</div>
+        <div class="report-area-num">08</div>
+      </div>
+      <div class="report-area-body">
+        <p>Litigation data is collected from public court records (e.g. PACER for US cases), press coverage, and official company statements.</p>
+        <p>Litigation cases are shown with the case type, counterparty, filing date, current status (Filed / Ongoing / Settled / Dismissed), and a one-line description of the dispute.</p>
+        <p>If no activity is detected for the selected period, show that no litigation cases were found for that timeframe.</p>
+      </div>
+      <div class="report-area-source">Sources: PACER · press coverage · official company statements</div>
+    </div>
+
+    <!-- 09 Revenue -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-ink"></div>
+        <div class="report-area-title">Revenue</div>
+        <div class="report-area-num">09</div>
+      </div>
+      <div class="report-area-body">
+        <p>Revenue data is collected from official earnings reports and press releases (public companies).</p>
+        <ul>
+          <li>For public companies, the system displays: most recent quarterly and annual revenue, year-over-year growth rate, and ARR or MRR if disclosed.</li>
+          <li>For private companies, estimates from credible third-party sources are shown with a clear "Estimated — not officially confirmed" label.</li>
+          <li>If no revenue data can be found or verified, show no data available so the system never fabricates estimates.</li>
+        </ul>
+      </div>
+      <div class="report-area-source">Sources: official earnings reports · press releases</div>
+    </div>
+
+    <!-- 10 Partnerships -->
+    <div class="report-area">
+      <div class="report-area-header">
+        <div class="report-area-dot dot-pink"></div>
+        <div class="report-area-title">Partnerships</div>
+        <div class="report-area-num">10</div>
+      </div>
+      <div class="report-area-body">
+        <p>Partnership data is collected from official press releases, the company's integrations or partner pages, and LinkedIn announcements.</p>
+        <p>Each partnership entry shows the partner name with a 1-line description, partnership type (e.g. technology integration, reseller, strategic alliance, certification), and the announcement date.</p>
+        <p>The AI summarises what the partnership enables for end users and flags partnerships that signal strategic direction.</p>
+        <p>If no new partnerships are announced in the period, show No partnerships detected for the selected timeframe.</p>
+      </div>
+      <div class="report-area-source">Sources: official press releases · integrations / partner pages · LinkedIn</div>
+    </div>
+
+  </section>
+
+  <!-- 07. GENERAL RULES -->
+  <section class="section" id="rules">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">General Rules</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <p>General rules about WHAT should not be there:</p>
+    <p><strong>Do not publish content without a source and dates.</strong> Every fact must include a link and a date. If not, it must be excluded in the report.</p>
+    <p><strong>Do not present old news as new.</strong> If there are no new updates for the selected period, state "no updates this week." Do not repackage older information as current.</p>
+    <p><strong>Do not publish a number that wasn't found.</strong> Pricing, revenue, headcount — only show what was actually found. If it's a third-party estimate (not official source), label it "estimated, not confirmed."</p>
+    <p><strong>Do not turn one signal into a trend.</strong> For example, 1–2 reviews cannot be treated as a trend; only if more than 3 sources show similar feedback can it be described as a tendency or pattern. The same applies to open vacancies—one job listing is only a single data point. Only describe something as a trend when multiple signals exist.</p>
+  </section>
+
+  <!-- 08. ROADMAP -->
+  <section class="section" id="roadmap">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">MVP &amp; Roadmap</h2>
+      <span class="section-title-rule"></span>
+    </div>
+    <div class="version-stack">
+
+      <div class="version-card version-card-v1">
+        <div class="version-card-header">
+          <div class="version-tag">V1</div>
+          <span class="version-status status-mvp">MVP</span>
+        </div>
+        <div class="version-body">
+          <div class="version-title">Market Newsletter V1 — MVP: Internal tool for product managers</div>
+          <div class="version-desc">
+            V1 is built ONLY for product managers as an internal tool for competitor research. The goal is to determine whether structured, recurring AI-generated competitor reports are actually useful in day-to-day product work and save time on research.
+            <ul>
+              <li>Limited to 3 data sources: product releases, user reviews, and organizational changes.</li>
+              <li>Included: AI summary, a short summary that includes insights from a product manager's perspective, focusing on how the collected data impacts company strategy and product roadmap.</li>
+              <li>Included: Weekly and monthly scheduling to test the core value proposition as a subscription-like experience for receiving regular insights.</li>
+            </ul>
+          </div>
+          <div class="version-chips">
+            <span class="chip chip-green">Product releases</span>
+            <span class="chip chip-green">User reviews</span>
+            <span class="chip chip-green">Org &amp; Hiring</span>
+            <span class="chip chip-outline">Weekly scheduling</span>
+            <span class="chip chip-outline">Monthly scheduling</span>
+            <span class="chip chip-outline">AI summary (PM perspective)</span>
+          </div>
+          <div class="exit-gate"><strong>Exit gate:</strong> V1 is validated if reports are confirmed as valuable and high quality. "Valuable" means product teams find the reports useful and confirm they save time. "Quality" means no errors, missed information, or data hallucinations are found.</div>
+        </div>
+      </div>
+
+      <div class="version-card version-card-v2">
+        <div class="version-card-header">
+          <div class="version-tag">V2</div>
+          <span class="version-status status-v2">Next</span>
+        </div>
+        <div class="version-body">
+          <div class="version-title">Market Newsletter V2 — Expand to Sales role</div>
+          <div class="version-desc">
+            V2 is built for sales and product roles and includes one additional data source, "pricing," as an internal tool. The goal is to confirm that competitor research updates are helpful for the sales role.
+            <ul>
+              <li>Expanded to 4 data sources: product releases, user reviews, organizational changes, and pricing.</li>
+              <li>Includes AI summaries for both sales and product perspectives.</li>
+              <li>Includes weekly and monthly scheduling to test the core value proposition as a subscription-like experience for receiving regular insights for both roles.</li>
+            </ul>
+          </div>
+          <div class="version-chips">
+            <span class="chip chip-blue">Product releases</span>
+            <span class="chip chip-blue">User reviews</span>
+            <span class="chip chip-blue">Org &amp; Hiring</span>
+            <span class="chip chip-blue">Pricing</span>
+            <span class="chip chip-outline">Sales AI summary</span>
+            <span class="chip chip-outline">PM AI summary</span>
+          </div>
+          <div class="exit-gate"><strong>Exit gate:</strong> V2 is validated if reports are confirmed as valuable and high quality. "Valuable" means sales and product teams find the reports useful and confirm they save time. "Quality" means no errors, missed information, or data hallucinations are found. Confirmed cost for reports / to expand possibility for external usage.</div>
+        </div>
+      </div>
+
+      <div class="version-card version-card-v3">
+        <div class="version-card-header">
+          <div class="version-tag">V3</div>
+          <span class="version-status status-v3">Planned</span>
+        </div>
+        <div class="version-body">
+          <div class="version-title">Market Newsletter V3 — Expand to Investor role</div>
+          <div class="version-desc">V3 can be tested externally, expanded list of data sources.</div>
+          <div class="version-chips">
+            <span class="chip chip-purple">All V2 sources</span>
+            <span class="chip chip-purple">Expanded data sources</span>
+            <span class="chip chip-purple">Investor AI summary</span>
+            <span class="chip chip-outline">External usage</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-note">Market Newsletter · PRD v1.0 · May 2026</span>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </footer>
+
+</main>
+</body>
+</html>
